@@ -70,8 +70,10 @@ const generateWinningCombinations = (boardSize: number) => {
 export const useTicTacToe = (boardSize: number) => {
   const winningCombinations = generateWinningCombinations(boardSize);
   const [board, setBoard] = useState(initialBoard(boardSize));
+  //this is to track which player's turn it is.
   const [isXNext, setIsXNext] = useState(true);
 
+  // 3x3 solution
   // const checkWinner = (board: CellValue[]): string | null => {
   //   for (let [a, b, c] of winningCombinations) {
   //     if (board[a] && board[a] === board[b] && board[b] === board[c]) {
@@ -102,16 +104,17 @@ export const useTicTacToe = (boardSize: number) => {
   };
   const handleCellClick = (index: number) => {
     const winner = checkWinner(board);
+    //This is to check if cell is already occupied or game is over
     if (winner || board[index]) return;
     const newBoard = [...board];
     newBoard[index] = isXNext ? "X" : "O";
     setBoard(newBoard);
-    setIsXNext(!isXNext); // check use of prev here
+    setIsXNext(!isXNext);
   };
 
   const resetBoard = () => {
     setBoard(initialBoard(boardSize));
   };
 
-  return { board, checkWinner, resetBoard, getCurrentStatus, handleCellClick };
+  return { board, resetBoard, getCurrentStatus, handleCellClick };
 };

@@ -3,7 +3,7 @@ import { useTicTacToe } from "@/playgrounds/tic-tac-toe/useTicTacToe";
 import { useState } from "react";
 export const TicTacToe = () => {
   const [boardSizeInput, setBoardSizeInput] = useState<number>(3);
-  const { board, handleCellClick, checkWinner, getCurrentStatus, resetBoard } =
+  const { board, handleCellClick, getCurrentStatus, resetBoard } =
     useTicTacToe(boardSizeInput);
 
   return (
@@ -25,13 +25,13 @@ export const TicTacToe = () => {
         />
       </div>
       <div className={styles.board}>
-        {board.map((cell, index) => (
+        {board.map((cellValue, index) => (
           <div
             onClick={() => handleCellClick(index)}
             className={styles.cell}
             key={index}
           >
-            {cell}
+            {cellValue}
           </div>
         ))}
       </div>

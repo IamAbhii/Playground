@@ -1,0 +1,20 @@
+.wrapper {
+  width: 100vw;
+  height: 100vh;
+}
+
+#canvas {
+  width: 100%;
+  height: 500px;
+  border: 1px solid black;
+  position: relative;
+  overflow: hidden;
+}
+
+.actionButton {
+  display: flex;
+  gap: 20px;
+  margin-bottom: 20px;
+  align-items: center;
+  justify-content: center;
+}
